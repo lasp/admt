@@ -63,7 +63,7 @@ Path arguments work too: `admt build ../other_component/` builds another directo
 | `admt env push` | `e push` | Push the image to its registry. |
 | `admt env pull` | `e pull` | Pull the image from its registry. |
 | `admt env refresh` | `e refresh` | Re-run `env/activate` and rebuild the cached environment snapshot. |
-| `admt env rm` | `e rm` | Remove the container. `--volumes`, `--image`, or `--remove-all` widen the scope. |
+| `admt env rm` | `e rm` | Remove the container (`--volumes`, `--image`, or `--remove-all` widen the scope); prompts for confirmation (default No), and `admt -f env rm` skips the prompt. |
 
 ### Build, test, generate
 

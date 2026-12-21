@@ -312,9 +312,15 @@ class EnvRmCommand(Command):
         if not context.force:
             project = context.config_service.get_active_project()
             scope = self._describe_scope()
-            if not context.output.prompt(
-                f"Remove container '{project.container_name}' ({scope})?", default=False
-            ):
+            question = f"Remove container '{project.container_name}' ({scope})?"
+            if context.noninteractive:
+                msg = (
+                    f"{question} "
+                    f"Cannot prompt in ADMT_NONINTERACTIVE mode. "
+                    f"Re-run with --force (admt -f env rm ...) to skip confirmation."
+                )
+                raise ArgumentError(msg)
+            if not context.output.prompt(question, default=False):
                 context.output.info("Aborted.")
                 return Result(exit_code=0)
         _require_container(context).rm(

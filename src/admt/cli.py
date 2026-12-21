@@ -66,7 +66,12 @@ Add the appropriate line to your shell's rc file to persist.
 @click.option("--quiet", "-q", is_flag=True, help="Minimal output")
 @click.option("--debug", "-d", is_flag=True, help="Verbose + redo DEBUG=1")
 @click.option("--yes", "-y", is_flag=True, help="Auto-accept prompts with defaults")
-@click.option("--force", "-f", is_flag=True, help="Overwrite existing files")
+@click.option(
+    "--force",
+    "-f",
+    is_flag=True,
+    help="Overwrite existing files, skip destructive-operation prompts",
+)
 @click.pass_context
 def cli(  # noqa: PLR0913  -- click callbacks take one parameter per option
     ctx: click.Context,
