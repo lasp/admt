@@ -15,7 +15,7 @@ import pytest
 from click.testing import CliRunner
 
 from admt.cli import cli
-from admt.exceptions import ConfigError, PathNotMappedError
+from admt.exceptions import ArgumentError, ConfigError, PathNotMappedError
 from admt.services.config import ProjectConfig
 from admt.services.container import ContainerService, ContainerStatus
 from admt.services.path_mapper import PathMapperService
@@ -342,6 +342,14 @@ def test_env_rm_with_force_skips_prompt(registered, mock_container, tmp_path):
     mock_container.rm.assert_called_once_with(
         remove_volumes=False, remove_image=False, remove_all=False
     )
+
+
+def test_env_rm_noninteractive_refusal_names_force(registered, mock_container, tmp_path):
+    _, runner = registered
+    result = runner.invoke(cli, ["env", "rm"], env=_env_vars(tmp_path, ADMT_NONINTERACTIVE=1))
+    assert result.exit_code == ArgumentError.exit_code
+    assert "--force" in result.output
+    mock_container.rm.assert_not_called()
 
 
 def test_env_rm_with_force_and_remove_all(registered, mock_container, tmp_path):

@@ -399,6 +399,16 @@ def test_env_rm_force_skips_prompt_and_calls_rm(make_context):
     container.rm.assert_called_once_with(remove_volumes=True, remove_image=False, remove_all=False)
 
 
+def test_env_rm_noninteractive_refusal_names_force(make_context):
+    """ADMT_NONINTERACTIVE refusal must point the caller at ``--force``."""
+    ctx, container = _ctx_with_container(make_context, noninteractive=True)
+    ctx.config_service.get_active_project.return_value = _project_stub()
+    with pytest.raises(ArgumentError, match=r"--force"):
+        EnvRmCommand().execute(ctx)
+    ctx.output.prompt.assert_not_called()
+    container.rm.assert_not_called()
+
+
 def test_container_commands_missing_container_service_raises(make_context):
     ctx = make_context()  # no container_service
     with pytest.raises(ContainerError, match="CLI bug"):
